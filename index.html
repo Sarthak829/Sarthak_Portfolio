@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarthak Srivastava</title>
+<meta name="description" content="Sarthak Srivastava, MS student at IISER Bhopal. Works on vision-language models, model evaluation and computer vision.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f6f6f4;
+    --ink: #111111;
+    --muted: #6b6b68;
+    --line: #e6e6e2;
+    --yellow: #ffe27a;
+    --green: #2fb67c;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+
+
+  /* ---------- top bar ---------- */
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 500; font-size: 15px; }
+  .bar nav { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted); }
+
+  /* underline that draws in on hover */
+  .bar nav a:not(.btn) { position: relative; }
+  .bar nav a:not(.btn)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+    background: var(--ink); transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .bar nav a:not(.btn):hover { color: var(--ink); }
+  .bar nav a:not(.btn):hover::after { transform: scaleX(1); }
+
+  .btn {
+    display: inline-flex; align-items: center;
+    font-weight: 500; font-size: 14px;
+    padding: 9px 18px; border-radius: 999px;
+    border: 1px solid transparent;
+    transition: transform .2s ease, background .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #333; }
+  .btn.ghost { background: #fff; border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
+
+
+  /* ---------- intro ---------- */
+
+  .intro { padding: 80px 0 24px; }
+  .intro .label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .intro h1 { font-size: 56px; line-height: 1.08; font-weight: 600; letter-spacing: -.035em; }
+  .intro p { margin-top: 20px; max-width: 58ch; font-size: 18px; color: var(--muted); }
+  .intro p strong {
+    color: var(--ink); font-weight: 500; padding: 0 2px;
+    background: linear-gradient(transparent 60%, var(--yellow) 60%) no-repeat;
+    background-size: 0% 100%;
+    animation: sweep .9s .9s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+  .intro p strong + strong { animation-delay: 1.2s; }
+  .links { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* the intro fades in one piece at a time when the page loads */
+  .intro > * {
+    opacity: 0; transform: translateY(14px);
+    animation: up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+  .intro > *:nth-child(1) { animation-delay: .05s; }
+  .intro > *:nth-child(2) { animation-delay: .15s; }
+  .intro > *:nth-child(3) { animation-delay: .25s; }
+  .intro > *:nth-child(4) { animation-delay: .35s; }
+  .intro > *:nth-child(5) { animation-delay: .45s; }
+
+  @keyframes up    { to { opacity: 1; transform: none; } }
+  @keyframes sweep { to { background-size: 100% 100%; } }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 52px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .fact { padding: 22px 22px 22px 0; }
+  .fact + .fact { padding-left: 22px; border-left: 1px solid var(--line); }
+  .fact .n { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .fact .t { margin-top: 6px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+
+  /* ---------- skills ticker ---------- */
+
+  .ticker {
+    margin-top: 48px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .track {
+    display: flex; gap: 44px; width: max-content;
+    font-size: 14px; color: var(--muted); white-space: nowrap;
+    animation: slide 38s linear infinite;
+  }
+  .track span::before {
+    content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+    background: #ffc83d; margin-right: 44px; vertical-align: middle;
+  }
+  .ticker:hover .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+
+  /* ---------- sections ---------- */
+
+  section { padding: 72px 0 8px; }
+  section h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 26px; }
+
+  .card {
+    position: relative;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .2s;
+  }
+  .card:hover { border-color: var(--ink); }
+
+  /* a faint warm light follows the cursor (see script at the bottom) */
+  .card:hover {
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 200, 61, .14), transparent 70%), #fff;
+  }
+  .small-project:hover { background: var(--soft); }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .three .card { padding: 24px; }
+  .three h3 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .three p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+
+  /* ---------- projects ---------- */
+
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project { overflow: hidden; display: flex; flex-direction: column; }
+  .project:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -26px rgba(0, 0, 0, .35); }
+
+  .banner {
+    height: 108px; padding: 16px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background-color: var(--soft);
+    background-image: radial-gradient(rgba(17, 17, 17, .11) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+    border-bottom: 1px solid var(--line);
+    animation: drift 14s linear infinite;
+  }
+  .project:hover .banner { animation-duration: 5s; }
+  @keyframes drift { to { background-position: 28px 14px; } }
+
+  .status {
+    align-self: flex-start; font-size: 12px; font-weight: 500; color: var(--muted);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+  }
+  .status.live::before {
+    content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); margin-right: 7px; vertical-align: 1px;
+    animation: pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(47, 182, 124, .55); }
+    100% { box-shadow: 0 0 0 8px rgba(47, 182, 124, 0); }
+  }
+
+  .banner .name { font-size: 26px; font-weight: 600; letter-spacing: -.025em; line-height: 1; }
+
+  .project .body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .project h3 { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+  .project p { font-size: 15px; color: var(--muted); }
+  .project .more { margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 500; }
+
+  .small-project { margin-top: 20px; padding: 18px 22px; background: var(--soft); }
+  .small-project h4 { font-size: 15px; font-weight: 500; }
+  .small-project p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+
+  /* ---------- experience ---------- */
+
+  .jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .jobs .card { padding: 24px; }
+  .jobs .when { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 10px; }
+  .jobs h3 { font-size: 15px; font-weight: 600; }
+  .jobs .where { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .jobs p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+
+  /* ---------- writing ---------- */
+
+  .writing { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; }
+  .writing .intro-box { background: var(--soft); border-radius: var(--radius); padding: 28px; }
+  .writing h3 { font-size: 19px; font-weight: 600; letter-spacing: -.015em; }
+  .writing .intro-box p { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  .writing .intro-box .btn { margin-top: 20px; }
+  .posts { display: flex; flex-direction: column; gap: 12px; }
+  .post { display: block; padding: 16px 20px; border-radius: 12px; }
+  .post small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .post div { font-weight: 500; margin-top: 2px; font-size: 15px; }
+
+
+  /* ---------- skills ---------- */
+
+  .group { margin-bottom: 20px; }
+  .group h4 { font-size: 12px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+
+
+  /* ---------- contact ---------- */
+
+  .contact {
+    margin-top: 80px; padding: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+    background: linear-gradient(120deg, var(--soft) 0%, #fff4cc 100%);
+    border: 1px solid var(--line); border-radius: 20px;
+  }
+  .contact h2 { margin: 0; font-size: 26px; letter-spacing: -.025em; line-height: 1.2; max-width: 22ch; }
+  .contact p { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 46ch; }
+  .contact .btn.line { border-color: var(--ink); }
+  .contact .btn.line:hover { background: #fff; }
+  .contact .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  footer {
+    padding: 36px 0 56px; font-size: 13px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  footer a:hover { color: var(--ink); }
+
+
+  /* ---------- scroll reveal ---------- */
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+
+  /* ---------- small screens ---------- */
+
+  @media (max-width: 880px) {
+    .intro h1 { font-size: 40px; }
+    .three, .jobs, .work, .writing { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .fact, .fact + .fact { padding: 16px 0; border-left: 0; }
+    .fact + .fact { border-top: 1px solid var(--line); }
+    .bar nav a.hide { display: none; }
+    .contact { padding: 30px 24px; }
+  }
+
+  /* people who turn animations off in their system get none */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .intro > *, .reveal { opacity: 1 !important; transform: none !important; }
+    .intro p strong { background-size: 100% 100%; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container bar">
+    <a class="logo" href="#top">Sarthak Srivastava</a>
+    <nav>
+      <a class="hide" href="#work">Work</a>
+      <a class="hide" href="#experience">Experience</a>
+      <a class="hide" href="#writing">Writing</a>
+      <a class="btn primary" href="mailto:sarthak21@iiserb.ac.in">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <div class="intro">
+    <span class="label">IISER Bhopal · Data Science &amp; Engineering</span>
+    <h1>Sarthak Srivastava</h1>
+    <p>I'm an MS student working on how to evaluate what <strong>vision-language models</strong> say about video. Before that I built <strong>explainable</strong> crop disease detection, a colorization network for infrared images, and neural change-point detection for signals.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:sarthak21@iiserb.ac.in">Email me</a>
+      <a class="btn ghost" href="https://in.linkedin.com/in/sarthak-srivastava-b932b0242" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Sarthak829" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="n">3</div><div class="t">research positions at IISER Bhopal and IIIT Hyderabad</div></div>
+      <div class="fact"><div class="n">2</div><div class="t">papers under review at journals</div></div>
+      <div class="fact"><div class="n">6 years</div><div class="t">writing about ML and data science on Technopython</div></div>
+    </div>
+  </div>
+
+  <!-- the list is repeated once so the loop looks seamless -->
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>PyTorch</span><span>Hugging Face</span><span>Vision-language models</span><span>LLMs</span><span>RAG</span><span>OpenCV</span><span>TensorFlow</span><span>SLURM</span><span>Docker</span><span>Python</span><span>SQL</span><span>n8n</span>
+      <span>PyTorch</span><span>Hugging Face</span><span>Vision-language models</span><span>LLMs</span><span>RAG</span><span>OpenCV</span><span>TensorFlow</span><span>SLURM</span><span>Docker</span><span>Python</span><span>SQL</span><span>n8n</span>
+    </div>
+  </div>
+
+
+  <section id="focus">
+    <h2>What I work on</h2>
+    <div class="three">
+      <div class="card">
+        <h3>Evaluating model output</h3>
+        <p>My thesis is about scoring video captions better. Alongside that I check model outputs against ground truth, look for hallucinations, and write up what went wrong so someone else can reproduce it.</p>
+      </div>
+      <div class="card">
+        <h3>Vision on difficult inputs</h3>
+        <p>Photos taken in crop fields, infrared images from cars driving in fog. I like problems where the data is messy and a clean benchmark doesn't tell the whole story.</p>
+      </div>
+      <div class="card">
+        <h3>Explanations people can check</h3>
+        <p>In my crop disease work, the VLM is prompted with saliency information, so each diagnosis comes with something a person can look at and question.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="work">
+    <h2>Projects</h2>
+
+    <div class="work">
+
+      <div class="card project">
+        <div class="banner">
+          <span class="status live">MS thesis · ongoing</span>
+          <div class="name">Video caption metric</div>
+        </div>
+        <div class="body">
+          <h3>A better way to score video captions</h3>
+          <p>I'm designing and benchmarking a new evaluation metric for captions that vision-language models write for video. To test it, I built a pipeline that runs Qwen3-VL-8B and InternVL3.5-8B on video segments, on a shared SLURM cluster.</p>
+        </div>
+      </div>
+
+      <div class="card project">
+        <div class="banner">
+          <span class="status">Under review · Scientific Reports</span>
+          <div class="name">SaDiStProV</div>
+        </div>
+        <div class="body">
+          <h3>Explainable crop disease detection</h3>
+          <p>A pipeline that diagnoses crop diseases from field photos using LLaVA-1.5-7B. The model is prompted with saliency information, so a farmer gets an explanation along with the label. It was built on real photos of paddy, maize, wheat and soybean taken in cluttered field conditions. Written with Dr. Samiran Das and Dr. Ved Prakash.</p>
+        </div>
+      </div>
+
+      <div class="card project">
+        <div class="banner">
+          <span class="status">Under review · Infrared Physics &amp; Technology</span>
+          <div class="name">FLAIC-Net</div>
+        </div>
+        <div class="body">
+          <h3>Colorizing infrared images for driving</h3>
+          <p>A deep network that turns near-infrared images into RGB for driving scenes in fog, rain and low light. I designed a custom generator and discriminator so the output keeps fine structural detail.</p>
+        </div>
+      </div>
+
+      <a class="card project" href="https://github.com/Sarthak829/Neural_network_based_change_point_detection" target="_blank" rel="noopener">
+        <div class="banner">
+          <span class="status">Code on GitHub</span>
+          <div class="name">Change-point detection</div>
+        </div>
+        <div class="body">
+          <h3>Spotting when a signal changes scheme</h3>
+          <p>CNN, RNN and residual-block networks that detect changes in modulation and encoding, on raw and processed signals without any preprocessing. I generated the synthetic datasets myself. This came out of my internship at IIIT Hyderabad.</p>
+          <span class="more">View the repository →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="card small-project">
+      <h4>Food recognition and calorie estimation</h4>
+      <p>A zero-shot system built on CLIP that recognizes food items and estimates calories, including foods it never saw during training.</p>
+    </div>
+  </section>
+
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <div class="card">
+        <span class="when">2026 – now</span>
+        <h3>MS Thesis Researcher</h3>
+        <div class="where">IISER Bhopal</div>
+        <p>Designing and benchmarking an evaluation metric for video captions from vision-language models.</p>
+      </div>
+      <div class="card">
+        <span class="when">May – Jul 2025</span>
+        <h3>Research Intern</h3>
+        <div class="where">ASIP Lab, IISER Bhopal · Dr. Samiran Das</div>
+        <p>Built the crop disease VLM pipeline with saliency-based explainability. It turned into a journal paper.</p>
+      </div>
+      <div class="card">
+        <span class="when">May – Jul 2024</span>
+        <h3>Research Intern</h3>
+        <div class="where">SPCRC Lab, IIIT Hyderabad · Dr. Arti Yardi</div>
+        <p>Built neural change-point detection models and tuned them for real-time use.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="writing">
+    <h2>Writing</h2>
+    <div class="writing">
+      <div class="intro-box">
+        <h3>Technopython</h3>
+        <p>I've been writing Technopython since 2020: tutorials and explainers on machine learning, Python and data science. Explaining things clearly is a habit I bring to reports and papers too.</p>
+        <a class="btn primary" href="https://www.technopython.com" target="_blank" rel="noopener">Read the blog</a>
+      </div>
+      <div class="posts">
+        <a class="card post" href="https://www.technopython.com/2025/10/what-is-quantum-computing-explained.html" target="_blank" rel="noopener"><small>Emerging tech</small><div>The Rise of Quantum Computing: What You Need to Know in 2025</div></a>
+        <a class="card post" href="https://www.technopython.com/2025/05/googles-alphaevolve.html" target="_blank" rel="noopener"><small>AI &amp; ML</small><div>AlphaEvolve: How Google's Evolving AI?</div></a>
+        <a class="card post" href="https://www.technopython.com/2025/09/smart-home-devices.html" target="_blank" rel="noopener"><small>Tech</small><div>How Smart Home Devices Are Revolutionizing Daily Living in 2025</div></a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="group"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C</span></div></div>
+    <div class="group"><h4>ML and deep learning</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Hugging Face</span><span class="chip">OpenCV</span><span class="chip">Vision-language models</span><span class="chip">LLMs</span><span class="chip">RAG</span></div></div>
+    <div class="group"><h4>Tools</h4><div class="chips"><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Linux / SLURM</span><span class="chip">n8n</span></div></div>
+    <div class="group"><h4>Methods</h4><div class="chips"><span class="chip">Experimental design</span><span class="chip">Statistical analysis</span><span class="chip">Model evaluation</span><span class="chip">Data visualization</span></div></div>
+  </section>
+
+
+  <div class="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>If you're working on vision-language models, evaluation or computer vision, I'd like to hear about it. Email is the quickest way to reach me.</p>
+    </div>
+    <div class="buttons">
+      <a class="btn primary" href="mailto:sarthak21@iiserb.ac.in">sarthak21@iiserb.ac.in</a>
+      <a class="btn ghost line" href="https://in.linkedin.com/in/sarthak-srivastava-b932b0242" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Sarthak Srivastava · Bhopal, India</span>
+    <span><a href="https://github.com/Sarthak829" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.technopython.com" target="_blank" rel="noopener">Technopython</a></span>
+  </footer>
+
+</main>
+
+
+<script>
+  // Fade sections in as you scroll down. If the browser is too old
+  // for IntersectionObserver, everything just stays visible.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+
+    var items = document.querySelectorAll('section h2, .fact, .card, .intro-box, .group, .contact');
+
+    items.forEach(function (el) {
+      el.classList.add('reveal');
+      // small stagger so cards in a row don't all appear at the same instant
+      var position = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.transitionDelay = Math.min(position, 4) * 70 + 'ms';
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('in');
+        observer.unobserve(el);
+        // once it has appeared, drop the helper classes so hover effects work normally
+        setTimeout(function () {
+          el.classList.remove('reveal', 'in');
+          el.style.transitionDelay = '';
+        }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    items.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // Tell the CSS where the mouse is inside a card, for the soft glow.
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var box = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - box.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - box.top) + 'px');
+    });
+  });
+</script>
+
+</body>
+</html>
